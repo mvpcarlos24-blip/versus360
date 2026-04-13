@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Versus 360 â Apertura 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ââ RESET ââ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ââ VARIABLES ââ */
+    :root {
+      --bg:        #0b0d18;
+      --bg2:       #0e1022;
+      --card:      #131628;
+      --card2:     #191d34;
+      --border:    rgba(255,255,255,0.07);
+      --border2:   rgba(255,255,255,0.13);
+      --gold:      #e8b84b;
+      --gold2:     #f6ca50;
+      --bronze:    #c4894e;
+      --bronze2:   #d9a368;
+      --rosa:      #d426cc;
+      --rosa2:     #e840e0;
+      --green:     #34d399;
+      --red:       #f87171;
+      --text:      #e8ecf8;
+      --text2:     #9daac4;
+      --text3:     #576070;
+      --r:         14px;
+      --r2:        10px;
+      --sh:        0 4px 28px rgba(0,0,0,0.45);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 3px; }
+
+    /* ââââââââââââââââââââââââ HERO ââââââââââââââââââââââââ */
+    .hero {
+      position: relative; overflow: hidden;
+      background: linear-gradient(155deg, #080a16 0%, #0d1128 55%, #060810 100%);
+      border-bottom: 1px solid var(--border2);
+    }
+    .hero-glow {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 55% 70% at 8% 50%,  rgba(232,184,75,0.09) 0%, transparent 100%),
+        radial-gradient(ellipse 35% 60% at 92% 30%, rgba(212,38,204,0.07) 0%, transparent 100%),
+        radial-gradient(ellipse 40% 40% at 50% 90%, rgba(29,78,216,0.06) 0%, transparent 100%);
+    }
+    .hero-dots {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0.025;
+      background-image: radial-gradient(rgba(255,255,255,.8) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .hero-inner {
+      max-width: 1300px; margin: 0 auto;
+      padding: 56px 36px 48px;
+      display: flex; align-items: center; gap: 36px;
+      position: relative; z-index: 1;
+    }
+    .hero-shield { flex-shrink: 0; width: 110px; height: 126px; }
+    .hero-shield svg { width: 100%; height: 100%; filter: drop-shadow(0 0 28px rgba(232,184,75,0.35)); }
+
+    .hero-content { flex: 1; }
+    .hero-eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .hero-eyebrow::before { content:''; display:block; width:20px; height:2px; background:var(--gold); border-radius:2px; }
+    .hero-title { font-size: clamp(34px,6vw,60px); font-weight:900; line-height:1; letter-spacing:-2px; color:#fff; }
+    .hero-title em { color: var(--gold2); font-style: normal; }
+    .hero-sub { font-size: 15px; color: var(--text2); margin-top: 10px; font-weight: 400; }
+
+    .hero-stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+    .hero-stat {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border2);
+      border-radius: 10px; padding: 10px 20px;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .hero-stat-lbl { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text3); }
+    .hero-stat-val { font-size: 20px; font-weight: 800; color: #fff; }
+
+    .divisions-strip { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+    .div-chip {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 30px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
+      border: 1px solid transparent; cursor: pointer; transition: opacity 0.2s;
+    }
+    .div-chip:hover { opacity: 0.8; }
+    .div-chip-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .div-chip-oro   { background:rgba(232,184,75,0.1);  border-color:rgba(232,184,75,0.25); color:var(--gold2); }
+    .div-chip-plata { background:rgba(196,137,78,0.1);  border-color:rgba(196,137,78,0.25); color:var(--bronze2); }
+    .div-chip-rosa  { background:rgba(212,38,204,0.1);  border-color:rgba(212,38,204,0.25); color:var(--rosa2); }
+
+    /* ââââââââââââââââââââââââ TABS ââââââââââââââââââââââââ */
+    .tabs-bar {
+      background: rgba(11,13,24,0.94); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 200; backdrop-filter: blur(16px);
+    }
+    .tabs-inner {
+      max-width: 1300px; margin: 0 auto; padding: 0 36px;
+      display: flex; overflow-x: auto; scrollbar-width: none;
+    }
+    .tabs-inner::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: none; border: none; cursor: pointer;
+      color: var(--text3); font-family: 'Outfit', sans-serif;
+      font-size: 14px; font-weight: 700; letter-spacing: 0.2px;
+      padding: 0 8px; margin: 0 2px; height: 54px;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap; transition: all 0.2s;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .tab-btn:hover { color: var(--text2); }
+    .tab-icon { font-size: 17px; }
+    .tab-btn.active-oro   { color: var(--gold2);   border-bottom-color: var(--gold2); }
+    .tab-btn.active-plata { color: var(--bronze2); border-bottom-color: var(--bronze2); }
+    .tab-btn.active-rosa  { color: var(--rosa2);   border-bottom-color: var(--rosa2); }
+
+    /* ââââââââââââââââââââââââ PANELS ââââââââââââââââââââââââ */
+    .division-panel { display: none; }
+    .division-panel.active { display: block; }
+
+    /* ââââââââââââââââââââââââ SUB-NAV ââââââââââââââââââââââââ */
+    .sub-nav { background: var(--bg2); border-bottom: 1px solid var(--border); }
+    .sub-nav ul {
+      max-width: 1300px; margin: 0 auto; padding: 0 36px;
+      display: flex; list-style: none; overflow-x: auto; scrollbar-width: none;
+    }
+    .sub-nav a {
+      display: block; padding: 12px 18px;
+      color: var(--text3); text-decoration: none;
+      font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      transition: color 0.2s; white-space: nowrap;
+    }
+    .sub-nav a:hover { color: var(--text); }
+
+    /* ââââââââââââââââââââââââ MAIN WRAP ââââââââââââââââââââââââ */
+    .main-wrap { max-width: 1300px; margin: 0 auto; padding: 0 36px 80px; }
+
+    /* ââââââââââââââââââââââââ DIVISION BANNER ââââââââââââââââââââââââ */
+    .div-banner {
+      border-radius: var(--r); padding: 30px 36px; margin: 32px 0;
+      display: flex; align-items: center; gap: 28px;
+      position: relative; overflow: hidden;
+    }
+    .div-banner-oro   { background: linear-gradient(135deg,rgba(232,184,75,0.13),rgba(232,184,75,0.04)); border:1px solid rgba(232,184,75,0.22); }
+    .div-banner-plata { background: linear-gradient(135deg,rgba(196,137,78,0.13),rgba(196,137,78,0.04)); border:1px solid rgba(196,137,78,0.22); }
+    .div-banner-rosa  { background: linear-gradient(135deg,rgba(212,38,204,0.13),rgba(212,38,204,0.04)); border:1px solid rgba(212,38,204,0.22); }
+    .div-banner-shield { width: 80px; height: 92px; flex-shrink: 0; }
+    .div-banner-shield svg { width:100%; height:100%; filter:drop-shadow(0 4px 18px rgba(0,0,0,0.6)); }
+
+    .div-banner-info { flex: 1; }
+    .div-banner-eyebrow { font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin-bottom:6px; }
+    .div-banner-oro  .div-banner-eyebrow { color: var(--gold); }
+    .div-banner-plata .div-banner-eyebrow { color: var(--bronze); }
+    .div-banner-rosa .div-banner-eyebrow { color: var(--rosa); }
+    .div-banner h2 { font-size:28px; font-weight:900; letter-spacing:-0.5px; }
+    .div-pills { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+    .div-pill { font-size:11px; font-weight:600; padding:4px 12px; border-radius:20px; background:rgba(255,255,255,0.06); border:1px solid var(--border); color:var(--text2); }
+
+    /* ââââââââââââââââââââââââ SECTION TITLE ââââââââââââââââââââââââ */
+    .section-title {
+      display:flex; align-items:center; gap:14px;
+      font-size:18px; font-weight:800; letter-spacing:-0.2px;
+      padding-top:48px; margin-bottom:22px;
+    }
+    .section-title .line { flex:1; height:1px; background:var(--border); }
+
+    /* ââââââââââââââââââââââââ TEAMS GRID ââââââââââââââââââââââââ */
+    .teams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+      gap: 14px;
+    }
+    .team-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r2); padding: 24px 12px 18px;
+      text-align: center;
+      transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+      position: relative; overflow: hidden;
+    }
+    .team-card::before {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(160deg,rgba(255,255,255,0.025) 0%,transparent 60%);
+      pointer-events:none;
+    }
+    .team-card:hover { transform:translateY(-5px); box-shadow:var(--sh); }
+    .team-shield-wrap { width:72px; height:82px; margin:0 auto 14px; }
+    .team-shield-wrap svg { width:100%; height:100%; filter:drop-shadow(0 3px 10px rgba(0,0,0,0.55)); }
+    .team-name { font-size:13px; font-weight:700; line-height:1.3; color:var(--text); }
+    .team-group-tag { font-size:10px; color:var(--text3); margin-top:5px; font-weight:600; letter-spacing:1px; text-transform:uppercase; }
+
+    /* ââââââââââââââââââââââââ STANDINGS ââââââââââââââââââââââââ */
+    .groups-row { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .groups-row.single { grid-template-columns:1fr; max-width:740px; }
+    .group-card { background:var(--card); border:1px solid var(--border); border-radius:var(--r); overflow:hidden; }
+    .group-header {
+      padding:14px 22px; font-size:12px; font-weight:800;
+      letter-spacing:1.5px; text-transform:uppercase;
+      display:flex; align-items:center; gap:8px;
+    }
+    .gh-dot { width:7px; height:7px; border-radius:50%; }
+    .group-header-oro   { background:linear-gradient(90deg,rgba(232,184,75,0.18),transparent);  color:var(--gold2);   border-bottom:1px solid rgba(232,184,75,0.12); }
+    .group-header-plata { background:linear-gradient(90deg,rgba(196,137,78,0.18),transparent);  color:var(--bronze2); border-bottom:1px solid rgba(196,137,78,0.12); }
+    .group-header-rosa  { background:linear-gradient(90deg,rgba(212,38,204,0.18),transparent);  color:var(--rosa2);   border-bottom:1px solid rgba(212,38,204,0.12); }
+
+    .standings-table { width:100%; border-collapse:collapse; font-size:13px; }
+    .standings-table th {
+      padding:9px 10px; background:rgba(255,255,255,0.025);
+      text-align:center; font-size:10px; font-weight:700;
+      color:var(--text3); letter-spacing:1px; text-transform:uppercase;
+    }
+    .standings-table th:first-child { text-align:left; padding-left:18px; min-width:200px; }
+    .standings-table td { padding:9px 10px; border-top:1px solid var(--border); text-align:center; vertical-align:middle; }
+    .standings-table td:first-child { text-align:left; padding-left:18px; }
+    .standings-table tbody tr:hover td { background:rgba(255,255,255,0.025); }
+
+    .team-cell { display:flex; align-items:center; gap:9px; }
+    .pos-num { width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; flex-shrink:0; }
+    .p1 { background:#f59e0b; color:#000; }
+    .p2 { background:#94a3b8; color:#000; }
+    .p3 { background:#a16207; color:#fff; }
+    .pn { background:rgba(255,255,255,0.07); color:var(--text3); }
+    .mini-sh { width:22px; height:25px; flex-shrink:0; }
+    .mini-sh svg { width:100%; height:100%; }
+    .tc-name { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:115px; }
+    .pts { font-weight:800; font-size:15px; }
+    .pts-o { color:var(--gold2); }
+    .pts-p { color:var(--bronze2); }
+    .pts-r { color:var(--rosa2); }
+    .dp { color:var(--green); font-weight:700; }
+    .dn { color:var(--red); font-weight:700; }
+    .dz { color:var(--text3); }
+    .pct-val { color:var(--text3); font-size:12px; }
+
+    /* ââââââââââââââââââââââââ RESULTS ââââââââââââââââââââââââ */
+    .fechas-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:16px; }
+    .fecha-card { background:var(--card); border:1px solid var(--border); border-radius:var(--r); overflow:hidden; }
+    .fecha-header {
+      padding:12px 20px; font-size:12px; font-weight:800;
+      letter-spacing:1.5px; text-transform:uppercase;
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .fh-badge { font-size:10px; font-weight:700; padding:2px 9px; border-radius:20px; background:rgba(255,255,255,0.1); }
+    .fecha-header-oro   { background:rgba(232,184,75,0.12);  color:var(--gold2);   border-bottom:1px solid rgba(232,184,75,0.1); }
+    .fecha-header-plata { background:rgba(196,137,78,0.12);  color:var(--bronze2); border-bottom:1px solid rgba(196,137,78,0.1); }
+    .fecha-header-rosa  { background:rgba(212,38,204,0.12);  color:var(--rosa2);   border-bottom:1px solid rgba(212,38,204,0.1); }
+
+    .match-row {
+      display:flex; align-items:center; gap:8px;
+      padding:10px 16px; border-top:1px solid var(--border);
+      transition:background 0.15s;
+    }
+    .match-row:hover { background:rgba(255,255,255,0.02); }
+    .match-side { flex:1; display:flex; align-items:center; gap:7px; }
+    .match-side.home { justify-content:flex-end; }
+    .match-side.away { justify-content:flex-start; }
+    .match-msh { width:22px; height:25px; flex-shrink:0; }
+    .match-msh svg { width:100%; height:100%; }
+    .match-team-nm { font-size:12px; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:90px; }
+    .match-score {
+      background:var(--card2); border:1px solid var(--border2);
+      border-radius:8px; padding:7px 13px;
+      font-weight:900; font-size:16px; letter-spacing:2px;
+      white-space:nowrap; min-width:62px; text-align:center; flex-shrink:0;
+    }
+    .match-grp { font-size:9px; color:var(--text3); font-weight:700; text-transform:uppercase; letter-spacing:0.5px; min-width:28px; text-align:right; flex-shrink:0; }
+
+    /* ââââââââââââââââââââââââ FOOTER ââââââââââââââââââââââââ */
+    footer { text-align:center; padding:36px 24px; border-top:1px solid var(--border); color:var(--text3); font-size:13px; }
+    footer strong { color:var(--gold2); font-weight:800; }
+
+    /* ââââââââââââââââââââââââ RESPONSIVE ââââââââââââââââââââââââ */
+    @media (max-width: 960px) {
+      .groups-row { grid-template-columns:1fr; }
+      .hero-inner { flex-direction:column; text-align:center; padding:40px 20px 32px; }
+      .hero-eyebrow { justify-content:center; }
+      .hero-stats { justify-content:center; }
+      .divisions-strip { justify-content:center; }
+      .tabs-inner, .sub-nav ul, .main-wrap { padding-left:20px; padding-right:20px; }
+    }
+    @media (max-width: 600px) {
+      .fechas-grid { grid-template-columns:1fr; }
+      .teams-grid  { grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); }
+      .match-team-nm { max-width:65px; }
+      .div-banner { flex-direction:column; align-items:flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ââââââââââââ HERO ââââââââââââ -->
+<header class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-inner">
+    <div class="hero-shield" id="hero-shield-main"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Apertura 2026</div>
+      <h1 class="hero-title">Versus <em>360</em></h1>
+      <p class="hero-sub">Liga de FÃºtbol Sala &nbsp;Â·&nbsp; 3 Divisiones &nbsp;Â·&nbsp; 26 Equipos</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="hero-stat-lbl">Temporada</span><span class="hero-stat-val">Apertura 2026</span></div>
+        <div class="hero-stat"><span class="hero-stat-lbl">Divisiones</span><span class="hero-stat-val">3</span></div>
+        <div class="hero-stat"><span class="hero-stat-lbl">Equipos</span><span class="hero-stat-val">26</span></div>
+        <div class="hero-stat"><span class="hero-stat-lbl">Partidos</span><span class="hero-stat-val">40+</span></div>
+      </div>
+      <div class="divisions-strip">
+        <span class="div-chip div-chip-oro"   onclick="chipClick('oro')">
+          <span class="div-chip-dot" style="background:var(--gold2)"></span>DivisiÃ³n Oro Â· 10 equipos
+        </span>
+        <span class="div-chip div-chip-plata" onclick="chipClick('plata')">
+          <span class="div-chip-dot" style="background:var(--bronze2)"></span>DivisiÃ³n Plata Â· 12 equipos
+        </span>
+        <span class="div-chip div-chip-rosa"  onclick="chipClick('rosa')">
+          <span class="div-chip-dot" style="background:var(--rosa2)"></span>DivisiÃ³n Rosa Â· 4 equipos
+        </span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ââââââââââââ TABS ââââââââââââ -->
+<div class="tabs-bar">
+  <div class="tabs-inner" id="tabs-row">
+    <button class="tab-btn active-oro"   onclick="showDiv('oro',this)">  <span class="tab-icon">ð</span> DivisiÃ³n Oro   </button>
+    <button class="tab-btn"              onclick="showDiv('plata',this)"><span class="tab-icon">ð¥</span> DivisiÃ³n Plata </button>
+    <button class="tab-btn"              onclick="showDiv('rosa',this)"> <span class="tab-icon">ð¸</span> DivisiÃ³n Rosa  </button>
+  </div>
+</div>
+
+<!-- ââââââââââââââââââââââââââââââââââââââââââââââââ
+     ORO PANEL
+ââââââââââââââââââââââââââââââââââââââââââââââââ -->
+<div id="panel-oro" class="division-panel active">
+  <nav class="sub-nav"><ul>
+    <li><a href="#oro-eq">Equipos</a></li>
+    <li><a href="#oro-cl">ClasificaciÃ³n</a></li>
+    <li><a href="#oro-rs">Resultados</a></li>
+  </ul></nav>
+  <div class="main-wrap">
+    <div class="div-banner div-banner-oro">
+      <div class="div-banner-shield" id="bs-oro"></div>
+      <div class="div-banner-info">
+        <div class="div-banner-eyebrow">DivisiÃ³n Oro</div>
+        <h2>Apertura 2026</h2>
+        <div class="div-pills">
+          <span class="div-pill">ð 22 Feb â 29 Mar 2026</span>
+          <span class="div-pill">ð¥ 10 Equipos</span>
+          <span class="div-pill">â½ 2 Grupos</span>
+          <span class="div-pill">ð 4 Jornadas completadas</span>
+        </div>
+      </div>
+    </div>
+    <section id="oro-eq">
+      <h2 class="section-title" style="color:var(--gold2)">Equipos <span class="line"></span></h2>
+      <div class="teams-grid" id="grid-oro"></div>
+    </section>
+    <section id="oro-cl">
+      <h2 class="section-title" style="color:var(--gold2)">ClasificaciÃ³n â 1Âª Fase <span class="line"></span></h2>
+      <div class="groups-row">
+        <div class="group-card">
+          <div class="group-header group-header-oro"><span class="gh-dot" style="background:var(--gold2)"></span>Grupo A</div>
+          <table class="standings-table" id="tbl-oro-a"></table>
+        </div>
+        <div class="group-card">
+          <div class="group-header group-header-oro"><span class="gh-dot" style="background:var(--gold2)"></span>Grupo B</div>
+          <table class="standings-table" id="tbl-oro-b"></table>
+        </div>
+      </div>
+    </section>
+    <section id="oro-rs">
+      <h2 class="section-title" style="color:var(--gold2)">Resultados <span class="line"></span></h2>
+      <div class="fechas-grid" id="fg-oro"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ââââââââââââââââââââââââââââââââââââââââââââââââ
+     PLATA PANEL
+ââââââââââââââââââââââââââââââââââââââââââââââââ -->
+<div id="panel-plata" class="division-panel">
+  <nav class="sub-nav"><ul>
+    <li><a href="#plata-eq">Equipos</a></li>
+    <li><a href="#plata-cl">ClasificaciÃ³n</a></li>
+    <li><a href="#plata-rs">Resultados</a></li>
+  </ul></nav>
+  <div class="main-wrap">
+    <div class="div-banner div-banner-plata">
+      <div class="div-banner-shield" id="bs-plata"></div>
+      <div class="div-banner-info">
+        <div class="div-banner-eyebrow">DivisiÃ³n Plata</div>
+        <h2>Apertura 2026</h2>
+        <div class="div-pills">
+          <span class="div-pill">ð 22 Feb â 29 Mar 2026</span>
+          <span class="div-pill">ð¥ 12 Equipos</span>
+          <span class="div-pill">â½ 2 Grupos</span>
+          <span class="div-pill">ð 5 Jornadas completadas</span>
+        </div>
+      </div>
+    </div>
+    <section id="plata-eq">
+      <h2 class="section-title" style="color:var(--bronze2)">Equipos <span class="line"></span></h2>
+      <div class="teams-grid" id="grid-plata"></div>
+    </section>
+    <section id="plata-cl">
+      <h2 class="section-title" style="color:var(--bronze2)">ClasificaciÃ³n â 1Âª Fase <span class="line"></span></h2>
+      <div class="groups-row">
+        <div class="group-card">
+          <div class="group-header group-header-plata"><span class="gh-dot" style="background:var(--bronze2)"></span>Grupo A</div>
+          <table class="standings-table" id="tbl-plata-a"></table>
+        </div>
+        <div class="group-card">
+          <div class="group-header group-header-plata"><span class="gh-dot" style="background:var(--bronze2)"></span>Grupo B</div>
+          <table class="standings-table" id="tbl-plata-b"></table>
+        </div>
+      </div>
+    </section>
+    <section id="plata-rs">
+      <h2 class="section-title" style="color:var(--bronze2)">Resultados <span class="line"></span></h2>
+      <div class="fechas-grid" id="fg-plata"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ââââââââââââââââââââââââââââââââââââââââââââââââ
+     ROSA PANEL
+ââââââââââââââââââââââââââââââââââââââââââââââââ -->
+<div id="panel-rosa" class="division-panel">
+  <nav class="sub-nav"><ul>
+    <li><a href="#rosa-eq">Equipos</a></li>
+    <li><a href="#rosa-cl">ClasificaciÃ³n</a></li>
+    <li><a href="#rosa-rs">Resultados</a></li>
+  </ul></nav>
+  <div class="main-wrap">
+    <div class="div-banner div-banner-rosa">
+      <div class="div-banner-shield" id="bs-rosa"></div>
+      <div class="div-banner-info">
+        <div class="div-banner-eyebrow">DivisiÃ³n Rosa</div>
+        <h2>Apertura 2026</h2>
+        <div class="div-pills">
+          <span class="div-pill">ð 8 Mar â 29 Mar 2026</span>
+          <span class="div-pill">ð¥ 4 Equipos</span>
+          <span class="div-pill">â½ Liga General</span>
+          <span class="div-pill">ð 3 Jornadas completadas</span>
+        </div>
+      </div>
+    </div>
+    <section id="rosa-eq">
+      <h2 class="section-title" style="color:var(--rosa2)">Equipos <span class="line"></span></h2>
+      <div class="teams-grid" id="grid-rosa"></div>
+    </section>
+    <section id="rosa-cl">
+      <h2 class="section-title" style="color:var(--rosa2)">ClasificaciÃ³n â 1Âª Fase <span class="line"></span></h2>
+      <div class="groups-row single">
+        <div class="group-card">
+          <div class="group-header group-header-rosa"><span class="gh-dot" style="background:var(--rosa2)"></span>ClasificaciÃ³n General</div>
+          <table class="standings-table" id="tbl-rosa"></table>
+        </div>
+      </div>
+    </section>
+    <section id="rosa-rs">
+      <h2 class="section-title" style="color:var(--rosa2)">Resultados <span class="line"></span></h2>
+      <div class="fechas-grid" id="fg-rosa"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ââââââââââââ FOOTER ââââââââââââ -->
+<footer>
+  <strong>Versus 360</strong> &nbsp;Â·&nbsp; Apertura 2026 &nbsp;Â·&nbsp; DivisiÃ³n Oro Â· DivisiÃ³n Plata Â· DivisiÃ³n Rosa<br>
+  <span style="opacity:.45;font-size:11px;margin-top:6px;display:block">Actualizado: Abril 2026</span>
+</footer>
+
+<!-- ââââââââââââââââââââââââââââââââââââââââââââââââ
+     JAVASCRIPT
+ââââââââââââââââââââââââââââââââââââââââââââââââ -->
+<script>
+'use strict';
+
+/* âââ SHIELD GENERATOR âââ */
+let _uid = 0;
+function mkShield(init, c1, c2, variant, w, h) {
+  w = w||80; h = h||Math.round(w*1.14);
+  const id = 'sh'+(++_uid);
+  let pat = '';
+  if (variant==='vstripe')  pat = `<rect x="50" y="5" width="44" height="105" fill="${c2}" clip-path="url(#cp${id})"/>`;
+  else if (variant==='hstripe') pat = `<rect x="6" y="58" width="88" height="52" fill="${c2}" clip-path="url(#cp${id})"/>`;
+  else if (variant==='diag')    pat = `<polygon points="94,20 94,68 6,68" fill="${c2}" opacity="0.72" clip-path="url(#cp${id})"/>`;
+  else if (variant==='quarters') pat = `
+    <rect x="6"  y="5"  width="44" height="105" fill="${c2}" opacity="0.52" clip-path="url(#cp${id})"/>
+    <rect x="6"  y="58" width="88" height="52"  fill="${c2}" opacity="0.52" clip-path="url(#cp${id})"/>`;
+  else if (variant==='chevron') pat = `<polygon points="6,5 94,5 94,52 50,80 6,52" fill="${c2}" opacity="0.5" clip-path="url(#cp${id})"/>`;
+
+  const fs = init.length>=4?15 : init.length===3?19:23;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 100 114" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/>
+  </linearGradient>
+  <clipPath id="cp${id}">
+    <path d="M50 5 L94 22 L94 64 Q92 95 50 110 Q8 95 6 64 L6 22 Z"/>
+  </clipPath>
+</defs>
+<path d="M50 5 L94 22 L94 64 Q92 95 50 110 Q8 95 6 64 L6 22 Z" fill="url(#g${id})"/>
+${pat}
+<path d="M50 11 L88 27 L88 64 Q86 91 50 104 Q14 91 12 64 L12 27 Z" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+<text x="50" y="62" text-anchor="middle" dominant-baseline="middle"
+  font-family="'Outfit','Arial Black',sans-serif" font-weight="900"
+  font-size="${fs}" fill="white" letter-spacing="-0.5">${init}</text>
+</svg>`;
+}
+
+function mkCompShield(c1, c2, w, h) {
+  w=w||100; h=h||114; const id='cs'+(++_uid);
+  return `<svg width="${w}" height="${h}" viewBox="0 0 100 114" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="cg${id}" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/>
+  </linearGradient>
+</defs>
+<path d="M50 5 L94 22 L94 64 Q92 95 50 110 Q8 95 6 64 L6 22 Z" fill="${c1}" opacity="0.18" transform="translate(0,4)"/>
+<path d="M50 5 L94 22 L94 64 Q92 95 50 110 Q8 95 6 64 L6 22 Z" fill="url(#cg${id})"/>
+<path d="M50 11 L88 27 L88 64 Q86 91 50 104 Q14 91 12 64 L12 27 Z" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+<text x="50" y="48" text-anchor="middle" dominant-baseline="middle"
+  font-family="'Outfit','Arial Black',sans-serif" font-weight="900" font-size="26" fill="white" letter-spacing="-1">VS</text>
+<text x="50" y="70" text-anchor="middle" dominant-baseline="middle"
+  font-family="'Outfit','Arial Black',sans-serif" font-weight="900" font-size="11" fill="rgba(255,255,255,0.8)" letter-spacing="3">360</text>
+</svg>`;
+}
+
+/* âââ TEAM DATA âââ */
+const T = {
+  /* DivisiÃ³n Oro */
+  'joseo-oro':   {name:'Joseo FC',          init:'JFC', c1:'#e8a020',c2:'#6e3200', w:'diag',     div:'oro',   grp:'A'},
+  'alianza':     {name:'Alianza FC',         init:'AFC', c1:'#1a56db',c2:'#071a6e', v:'vstripe',  div:'oro',   grp:'A'},
+  'venados':     {name:'Venados FC',         init:'VFC', c1:'#0891b2',c2:'#083350', v:'classic',  div:'oro',   grp:'A'},
+  'greens':      {name:'Dep. Greens',        init:'DG',  c1:'#16a34a',c2:'#052e16', v:'hstripe',  div:'oro',   grp:'A'},
+  'space':       {name:'Space FC',           init:'SPC', c1:'#7c3aed',c2:'#15054e', v:'classic',  div:'oro',   grp:'A'},
+  'inter-oro':   {name:'Inter SD',           init:'ISD', c1:'#dc2626',c2:'#0f0f0f', v:'vstripe',  div:'oro',   grp:'B'},
+  'tolari':      {name:'Tolari FC',          init:'TFC', c1:'#db2777',c2:'#3d0022', v:'diag',     div:'oro',   grp:'B'},
+  'societa-oro': {name:'Societa Sportiva',   init:'SS',  c1:'#ea580c',c2:'#1c0500', v:'quarters', div:'oro',   grp:'B'},
+  'warriors':    {name:'Warriors FC',        init:'WFC', c1:'#64748b',c2:'#0f172a', v:'chevron',  div:'oro',   grp:'B'},
+  'simolec':     {name:'Simolec FC',         init:'SMC', c1:'#b45309',c2:'#1c0800', v:'diag',     div:'oro',   grp:'B'},
+  /* DivisiÃ³n Plata */
+  'bm-cargo':    {name:'BM Cargo FC',        init:'BMC', c1:'#16a34a',c2:'#020f06', v:'vstripe',  div:'plata', grp:'A'},
+  'atr':         {name:'ATR Academy',        init:'ATR', c1:'#1d4ed8',c2:'#030d30', v:'quarters', div:'plata', grp:'A'},
+  'f4':          {name:'F4',                 init:'F4',  c1:'#3b82f6',c2:'#1e40af', v:'hstripe',  div:'plata', grp:'A'},
+  'laliguita':   {name:'LaLiguita',          init:'LL',  c1:'#d97706',c2:'#3d1500', v:'diag',     div:'plata', grp:'A'},
+  'acm':         {name:'ACM',                init:'ACM', c1:'#dc2626',c2:'#0f0f0f', v:'vstripe',  div:'plata', grp:'A'},
+  'societa-plt': {name:'Societa Sportiva',   init:'SS',  c1:'#be185d',c2:'#180014', v:'diag',     div:'plata', grp:'A'},
+  'joseo-plt':   {name:'Joseo FC',           init:'JFC', c1:'#e8a020',c2:'#6e3200', v:'diag',     div:'plata', grp:'B'},
+  'inter-plt':   {name:'Inter SD',           init:'ISD', c1:'#dc2626',c2:'#0f0f0f', v:'vstripe',  div:'plata', grp:'B'},
+  'g4tolari':    {name:'G4 by Tolari',       init:'G4T', c1:'#ec4899',c2:'#500060', v:'classic',  div:'plata', grp:'B'},
+  'guerrero':    {name:'Guerrero FC',        init:'GFC', c1:'#7c3aed',c2:'#1e005e', v:'quarters', div:'plata', grp:'B'},
+  'futtalks':    {name:'Futtalks CFS',       init:'FTK', c1:'#059669',c2:'#001810', v:'hstripe',  div:'plata', grp:'B'},
+  'triinet':     {name:'Triinet Solar',      init:'TSR', c1:'#f97316',c2:'#fbbf24', v:'diag',     div:'plata', grp:'B'},
+  /* DivisiÃ³n Rosa */
+  'liranzo':     {name:'Liranzo FC',         init:'LFC', c1:'#1d4ed8',c2:'#060c40', v:'chevron',  div:'rosa',  grp:''},
+  'capital-w':   {name:'Capital Women FC',   init:'CW',  c1:'#d97706',c2:'#7c1d00', v:'hstripe',  div:'rosa',  grp:''},
+  'bonche':      {name:'Bonche FS',          init:'BFS', c1:'#334155',c2:'#060c18', v:'vstripe',  div:'rosa',  grp:''},
+  'garrincha':   {name:'Garrincha FC',       init:'GFC', c1:'#c026d3',c2:'#2d0038', v:'classic',  div:'rosa',  grp:''},
+};
+
+/* Name â ID lookup per division */
+const nameIdx = {};
+Object.entries(T).forEach(([id,t])=>{
+  const k1 = t.div+'|'+t.name.toLowerCase();
+  if(!nameIdx[k1]) nameIdx[k1]=id;
+  const k2 = '*|'+t.name.toLowerCase();
+  if(!nameIdx[k2]) nameIdx[k2]=id;
+});
+
+function getShield(id,w,h){ const t=T[id]; if(!t) return mkShield('?','#444','#222','classic',w,h); return mkShield(t.init,t.c1,t.c2,t.v,w,h); }
+function shieldFor(name,div,w,h){
+  const id=nameIdx[div+'|'+name.toLowerCase()]||nameIdx['*|'+name.toLowerCase()];
+  return id?getShield(id,w,h):mkShield(name.slice(0,3).toUpperCase(),'#555','#222','classic',w,h);
+}
+
+/* âââ HERO / BANNER SHIELDS âââ */
+document.getElementById('hero-shield-main').innerHTML = mkCompShield('#e8b84b','#7a4800',110,126);
+document.getElementById('bs-oro').innerHTML   = mkCompShield('#e8b84b','#7a4800',80,92);
+document.getElementById('bs-plata').innerHTML = mkCompShield('#c4894e','#5a2e0a',80,92);
+document.getElementById('bs-rosa').innerHTML  = mkCompShield('#d426cc','#4e0055',80,92);
+
+/* âââ TEAM GRIDS âââ */
+function renderGrid(id,ids){
+  document.getElementById(id).innerHTML=ids.map(id=>{
+    const t=T[id];
+    return `<div class="team-card">
+      <div class="team-shield-wrap">${getShield(id,72,82)}</div>
+      <div class="team-name">${t.name}</div>
+      ${t.grp?`<div class="team-group-tag">Grupo ${t.grp}</div>`:''}
+    </div>`;
+  }).join('');
+}
+renderGrid('grid-oro',  ['joseo-oro','alianza','venados','greens','space','inter-oro','tolari','societa-oro','warriors','simolec']);
+renderGrid('grid-plata',['bm-cargo','atr','f4','laliguita','acm','societa-plt','joseo-plt','inter-plt','g4tolari','guerrero','futtalks','triinet']);
+renderGrid('grid-rosa', ['liranzo','capital-w','bonche','garrincha']);
+
+/* âââ STANDINGS âââ */
+const TH=`<thead><tr><th>Equipo</th><th>Pts</th><th>J</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>Dif</th><th>%</th></tr></thead>`;
+function pc(n){return n===1?'p1':n===2?'p2':n===3?'p3':'pn';}
+function dc(v){const n=parseInt(v);return n>0?'dp':n<0?'dn':'dz';}
+function ds(v){const n=parseInt(v);return n>0?'+'+n:String(n);}
+function row(pos,tid,name,pts,j,g,e,p,gf,gc,d,pct,pc2){
+  return `<tr>
+    <td><div class="team-cell">
+      <span class="pos-num ${pc(pos)}">${pos}</span>
+      <span class="mini-sh">${getShield(tid,22,25)}</span>
+      <span class="tc-name">${name}</span>
+    </div></td>
+    <td class="pts ${pc2}">${pts}</td>
+    <td>${j}</td><td>${g}</td><td>${e}</td><td>${p}</td>
+    <td>${gf}</td><td>${gc}</td>
+    <td class="${dc(d)}">${ds(d)}</td>
+    <td class="pct-val">${pct}%</td>
+  </tr>`;
+}
+
+/* ORO */
+document.getElementById('tbl-oro-a').innerHTML=TH+`<tbody>
+  ${row(1,'joseo-oro',  'Joseo FC',       12,4,4,0,0,38,13, 25,100,'pts-o')}
+  ${row(2,'alianza',    'Alianza FC',       9,4,3,0,1,20,11,  9, 75,'pts-o')}
+  ${row(3,'venados',    'Venados FC',       6,4,2,0,2,19,18,  1, 50,'pts-o')}
+  ${row(4,'greens',     'Dep. Greens',      3,4,1,0,3, 7,24,-17, 25,'pts-o')}
+  ${row(5,'space',      'Space FC',         0,4,0,0,4,10,28,-18,  0,'pts-o')}
+</tbody>`;
+document.getElementById('tbl-oro-b').innerHTML=TH+`<tbody>
+  ${row(1,'inter-oro',  'Inter SD',         9,4,3,0,1,10, 4,  6, 75,'pts-o')}
+  ${row(2,'tolari',     'Tolari FC',        8,4,2,2,0, 8, 6,  2, 67,'pts-o')}
+  ${row(3,'societa-oro','Societa Sportiva', 7,4,2,1,1,15,11,  4, 58,'pts-o')}
+  ${row(4,'warriors',   'Warriors FC',      4,4,1,1,2,10,12, -2, 33,'pts-o')}
+  ${row(5,'simolec',    'Simolec FC',       0,4,0,0,4, 5,15,-10,  0,'pts-o')}
+</tbody>`;
+
+/* PLATA */
+document.getElementById('tbl-plata-a').innerHTML=TH+`<tbody>
+  ${row(1,'bm-cargo',   'BM Cargo FC',     12,5,4,0,1,32,15, 17, 80,'pts-p')}
+  ${row(2,'atr',        'ATR Academy',     12,5,4,0,1,18,12,  6, 80,'pts-p')}
+  ${row(3,'f4',         'F4',               6,5,2,0,3,18,18,  0, 40,'pts-p')}
+  ${row(4,'laliguita',  'LaLiguita',        6,5,2,0,3,15,20, -5, 40,'pts-p')}
+  ${row(5,'acm',        'ACM',              6,5,2,0,3,10,18, -8, 40,'pts-p')}
+  ${row(6,'societa-plt','Societa Sportiva', 3,5,1,0,4,15,25,-10, 20,'pts-p')}
+</tbody>`;
+document.getElementById('tbl-plata-b').innerHTML=TH+`<tbody>
+  ${row(1,'joseo-plt',  'Joseo FC',        15,5,5,0,0,15, 2, 13,100,'pts-p')}
+  ${row(2,'inter-plt',  'Inter SD',        12,5,4,0,1,22,12, 10, 80,'pts-p')}
+  ${row(3,'g4tolari',   'G4 by Tolari',     6,5,2,0,3,25,14, 11, 40,'pts-p')}
+  ${row(4,'guerrero',   'Guerrero FC',      6,5,2,0,3,16,17, -1, 40,'pts-p')}
+  ${row(5,'futtalks',   'Futtalks CFS',     6,5,2,0,3,12,15, -3, 40,'pts-p')}
+  ${row(6,'triinet',    'Triinet Solar',    0,5,0,0,5, 6,36,-30,  0,'pts-p')}
+</tbody>`;
+
+/* ROSA */
+document.getElementById('tbl-rosa').innerHTML=TH+`<tbody>
+  ${row(1,'bonche',   'Bonche FS',          6,3,2,0,1,13, 8,  5, 67,'pts-r')}
+  ${row(2,'garrincha','Garrincha FC',       6,3,2,0,1, 9, 5,  4, 67,'pts-r')}
+  ${row(3,'liranzo',  'Liranzo FC',         6,3,2,0,1,10, 7,  3, 67,'pts-r')}
+  ${row(4,'capital-w','Capital Women FC',   0,3,0,0,3, 3,15,-12,  0,'pts-r')}
+</tbody>`;
+
+/* âââ RESULTS âââ */
+function mRow(home,score,away,div,grp){
+  const hs=shieldFor(home,div,22,25), as=shieldFor(away,div,22,25);
+  return `<div class="match-row">
+    <div class="match-side home"><span class="match-team-nm">${home}</span><span class="match-msh">${hs}</span></div>
+    <span class="match-score">${score}</span>
+    <div class="match-side away"><span class="match-msh">${as}</span><span class="match-team-nm">${away}</span></div>
+    ${grp?`<span class="match-grp">${grp}</span>`:''}
+  </div>`;
+}
+function fCard(title,badge,hcls,matches,div){
+  return `<div class="fecha-card">
+    <div class="fecha-header ${hcls}"><span>${title}</span>${badge?`<span class="fh-badge">${badge}</span>`:''}</div>
+    ${matches.map(m=>mRow(m[0],m[1],m[2],div,m[3]||'')).join('')}
+  </div>`;
+}
+
+document.getElementById('fg-oro').innerHTML=[
+  fCard('Jornada 5','Ãltima','fecha-header-oro',[
+    ['Alianza FC',       '9 â 1', 'Dep. Greens',     'A'],
+    ['Joseo FC',         '15 â 3','Space FC',          'A'],
+    ['Tolari FC',        '1 â 1', 'Societa Sportiva', 'B'],
+    ['Inter SD',         '2 â 0', 'Simolec FC',       'B'],
+  ],'oro'),
+].join('');
+
+document.getElementById('fg-plata').innerHTML=[
+  fCard('1Âª Jornada','','fecha-header-plata',[
+    ['ACM',             '3 â 10','BM Cargo FC',      'A'],
+    ['F4',              '4 â 5', 'LaLiguita',         'A'],
+    ['Societa Sportiva','6 â 5', 'ATR Academy',       'A'],
+    ['Futtalks CFS',    '3 â 2', 'G4 by Tolari',      'B'],
+    ['Guerrero FC',     '2 â 3', 'Inter SD',          'B'],
+    ['Triinet Solar',   '1 â 7', 'Joseo FC',          'B'],
+  ],'plata'),
+  fCard('2Âª Jornada','','fecha-header-plata',[
+    ['ACM',             '1 â 2', 'ATR Academy',      'A'],
+    ['BM Cargo FC',     '7 â 5', 'F4',               'A'],
+    ['LaLiguita',       '6 â 4', 'Societa Sportiva', 'A'],
+    ['Futtalks CFS',    '4 â 5', 'Guerrero FC',      'B'],
+    ['Inter SD',        '10 â 4','Triinet Solar',     'B'],
+    ['Joseo FC',        '1 â 0', 'G4 by Tolari',     'B'],
+  ],'plata'),
+  fCard('3Âª Jornada','','fecha-header-plata',[
+    ['BM Cargo FC',     '8 â 1', 'Societa Sportiva', 'A'],
+    ['ACM',             '0 â 3', 'F4',               'A'],
+    ['ATR Academy',     '3 â 1', 'LaLiguita',        'A'],
+    ['G4 by Tolari',    '13 â 1','Triinet Solar',     'B'],
+    ['Guerrero FC',     '1 â 3', 'Joseo FC',         'B'],
+    ['Inter SD',        '5 â 2', 'Futtalks CFS',     'B'],
+  ],'plata'),
+  fCard('5Âª Jornada','Ãltima','fecha-header-plata',[
+    ['BM Cargo FC',     '1 â 4', 'ATR Academy',      'A'],
+    ['ACM',             '3 â 1', 'LaLiguita',        'A'],
+    ['F4',              '3 â 2', 'Societa Sportiva', 'A'],
+    ['Futtalks CFS',    '3 â 0', 'Triinet Solar',    'B'],
+    ['G4 by Tolari',    '7 â 5', 'Guerrero FC',      'B'],
+    ['Joseo FC',        '1 â 0', 'Inter SD',         'B'],
+  ],'plata'),
+].join('');
+
+document.getElementById('fg-rosa').innerHTML=[
+  fCard('1Âª Jornada','','fecha-header-rosa',[
+    ['Bonche FS',    '3 â 2','Garrincha FC',      ''],
+    ['Liranzo FC',   '4 â 1','Capital Women FC',  ''],
+  ],'rosa'),
+  fCard('2Âª Jornada','','fecha-header-rosa',[
+    ['Liranzo FC',   '1 â 5','Garrincha FC',      ''],
+    ['Bonche FS',    '9 â 1','Capital Women FC',  ''],
+  ],'rosa'),
+  fCard('3Âª Jornada','Ãltima','fecha-header-rosa',[
+    ['Bonche FS',    '1 â 5','Liranzo FC',        ''],
+    ['Garrincha FC', '2 â 1','Capital Women FC',  ''],
+  ],'rosa'),
+].join('');
+
+/* âââ HOVER COLORS âââ */
+const hc={oro:'rgba(232,184,75,0.4)',plata:'rgba(196,137,78,0.4)',rosa:'rgba(212,38,204,0.4)'};
+['oro','plata','rosa'].forEach(d=>{
+  document.querySelectorAll(`#panel-${d} .team-card`).forEach(c=>{
+    c.addEventListener('mouseenter',()=>c.style.borderColor=hc[d]);
+    c.addEventListener('mouseleave',()=>c.style.borderColor='');
+  });
+});
+
+/* âââ TAB SWITCHING âââ */
+function showDiv(div,btn){
+  document.querySelectorAll('.division-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active-oro','active-plata','active-rosa'));
+  document.getElementById('panel-'+div).classList.add('active');
+  if(btn) btn.classList.add('active-'+div);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function chipClick(div){
+  const btns=document.querySelectorAll('.tab-btn');
+  const idx={oro:0,plata:1,rosa:2}[div];
+  showDiv(div,btns[idx]);
+}
+</script>
+</body>
+</html>
+2 = t.div+'|'+t.init.toLowerCase();
+  if(\!nameIdx[k2]) nameIdx[k2]=id;
+});
+
+function getShield(id,w,h){ const t=T[id]; return t?mkShield(t.init,t.c1,t.c2,t.v,w,h):''; }
+function shieldFor(name,div,w,h){
+  const k1=div+'|'+name.toLowerCase(), k2=div+'|'+name.toLowerCase().replace(/\s+fc$|\s+fs$/,'').trim();
+  const id=nameIdx[k1]||nameIdx[k2];
+  return id?getShield(id,w,h):'';
+}
+
+/* âââ HERO & BANNER SHIELDS âââ */
+document.getElementById('hero-shield-main').innerHTML=mkCompShield('#e8b84b','#f6ca50',110,126);
+document.getElementById('bs-oro').innerHTML=mkCompShield('#e8b84b','#f6ca50',80,92);
+document.getElementById('bs-plata').innerHTML=mkCompShield('#c4894e','#d9a368',80,92);
+document.getElementById('bs-rosa').innerHTML=mkCompShield('#d426cc','#e840e0',80,92);
+
+/* âââ TEAM GRIDS âââ */
+function renderGrid(id,ids){
+  document.getElementById(id).innerHTML=ids.map(id=>{
+    const t=T[id];
+    return `<div class="team-card">
+      <div class="team-shield-wrap">${getShield(id,72,82)}</div>
+      <div class="team-name">${t.name}</div>
+      ${t.grp?`<div class="team-group-tag">Grupo ${t.grp}</div>`:''}
+    </div>`;
+  }).join('');
+}
+renderGrid('grid-oro',  ['joseo-oro','alianza','venados','greens','space','inter-oro','tolari','societa-oro','warriors','simolec']);
+renderGrid('grid-plata',['bm-cargo','atr','f4','laliguita','acm','societa-plt','joseo-plt','inter-plt','g4tolari','guerrero','futtalks','triinet']);
+renderGrid('grid-rosa', ['liranzo','capital-w','bonche','garrincha']);
+
+/* âââ STANDINGS âââ */
+const TH=`<thead><tr><th>Equipo</th><th>Pts</th><th>J</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>Dif</th><th>%</th></tr></thead>`;
+function pc(n){return n===1?'p1':n===2?'p2':n===3?'p3':'pn';}
+function dc(v){const n=parseInt(v);return n>0?'dp':n<0?'dn':'dz';}
+function ds(v){const n=parseInt(v);return n>0?'+'+n:String(n);}
+function row(pos,tid,name,pts,j,g,e,p,gf,gc,d,pct,pc2){
+  return `<tr>
+    <td><div class="team-cell">
+      <span class="pos-num ${pc(pos)}">${pos}</span>
+      <span class="mini-sh">${getShield(tid,22,25)}</span>
+      <span class="tc-name">${name}</span>
+    </div></td>
+    <td class="pts ${pc2}">${pts}</td>
+    <td>${j}</td><td>${g}</td><td>${e}</td><td>${p}</td>
+    <td>${gf}</td><td>${gc}</td>
+    <td class="${dc(d)}">${ds(d)}</td>
+    <td class="pct-val">${pct}%</td>
+  </tr>`;
+}
+
+/* ORO */
+document.getElementById('tbl-oro-a').innerHTML=TH+`<tbody>
+  ${row(1,'joseo-oro',  'Joseo FC',       12,4,4,0,0,38,13, 25,100,'pts-o')}
+  ${row(2,'alianza',    'Alianza FC',       9,4,3,0,1,20,11,  9, 75,'pts-o')}
+  ${row(3,'venados',    'Venados FC',       6,4,2,0,2,19,18,  1, 50,'pts-o')}
+  ${row(4,'greens',     'Dep. Greens',      3,4,1,0,3, 7,24,-17, 25,'pts-o')}
+  ${row(5,'space',      'Space FC',         0,4,0,0,4,10,28,-18,  0,'pts-o')}
+</tbody>`;
+document.getElementById('tbl-oro-b').innerHTML=TH+`<tbody>
+  ${row(1,'inter-oro',  'Inter SD',         9,4,3,0,1,10, 4,  6, 75,'pts-o')}
+  ${row(2,'tolari',     'Tolari FC',        8,4,2,2,0, 8, 6,  2, 67,'pts-o')}
+  ${row(3,'societa-oro','Societa Sportiva', 7,4,2,1,1,15,11,  4, 58,'pts-o')}
+  ${row(4,'warriors',   'Warriors FC',      4,4,1,1,2,10,12, -2, 33,'pts-o')}
+  ${row(5,'simolec',    'Simolec FC',       0,4,0,0,4, 5,15,-10,  0,'pts-o')}
+</tbody>`;
+
+/* PLATA */
+document.getElementById('tbl-plata-a').innerHTML=TH+`<tbody>
+  ${row(1,'bm-cargo',   'BM Cargo FC',     12,5,4,0,1,32,15, 17, 80,'pts-p')}
+  ${row(2,'atr',        'ATR Academy',     12,5,4,0,1,18,12,  6, 80,'pts-p')}
+  ${row(3,'f4',         'F4',               6,5,2,0,3,18,18,  0, 40,'pts-p')}
+  ${row(4,'laliguita',  'LaLiguita',        6,5,2,0,3,15,20, -5, 40,'pts-p')}
+  ${row(5,'acm',        'ACM',              6,5,2,0,3,10,18, -8, 40,'pts-p')}
+  ${row(6,'societa-plt','Societa Sportiva', 3,5,1,0,4,15,25,-10, 20,'pts-p')}
+</tbody>`;
+document.getElementById('tbl-plata-b').innerHTML=TH+`<tbody>
+  ${row(1,'joseo-plt',  'Joseo FC',        15,5,5,0,0,15, 2, 13,100,'pts-p')}
+  ${row(2,'inter-plt',  'Inter SD',        12,5,4,0,1,22,12, 10, 80,'pts-p')}
+  ${row(3,'g4tolari',   'G4 by Tolari',     6,5,2,0,3,25,14, 11, 40,'pts-p')}
+  ${row(4,'guerrero',   'Guerrero FC',      6,5,2,0,3,16,17, -1, 40,'pts-p')}
+  ${row(5,'futtalks',   'Futtalks CFS',     6,5,2,0,3,12,15, -3, 40,'pts-p')}
+  ${row(6,'triinet',    'Triinet Solar',    0,5,0,0,5, 6,36,-30,  0,'pts-p')}
+</tbody>`;
+
+/* ROSA */
+document.getElementById('tbl-rosa').innerHTML=TH+`<tbody>
+  ${row(1,'bonche',   'Bonche FS',          6,3,2,0,1,13, 8,  5, 67,'pts-r')}
+  ${row(2,'garrincha','Garrincha FC',       6,3,2,0,1, 9, 5,  4, 67,'pts-r')}
+  ${row(3,'liranzo',  'Liranzo FC',         6,3,2,0,1,10, 7,  3, 67,'pts-r')}
+  ${row(4,'capital-w','Capital Women FC',   0,3,0,0,3, 3,15,-12,  0,'pts-r')}
+</tbody>`;
+
+/* âââ RESULTS âââ */
+function mRow(home,score,away,div,grp){
+  const hs=shieldFor(home,div,22,25), as=shieldFor(away,div,22,25);
+  return `<div class="match-row">
+    <div class="match-side home"><span class="match-team-nm">${home}</span><span class="match-msh">${hs}</span></div>
+    <span class="match-score">${score}</span>
+    <div class="match-side away"><span class="match-msh">${as}</span><span class="match-team-nm">${away}</span></div>
+    ${grp?`<span class="match-grp">${grp}</span>`:''}
+  </div>`;
+}
+function fCard(title,badge,hcls,matches,div){
+  return `<div class="fecha-card">
+    <div class="fecha-header ${hcls}"><span>${title}</span>${badge?`<span class="fh-badge">${badge}</span>`:''}</div>
+    ${matches.map(m=>mRow(m[0],m[1],m[2],div,m[3]||'')).join('')}
+  </div>`;
+}
+
+document.getElementById('fg-oro').innerHTML=[
+  fCard('Jornada 5','Ãltima','fecha-header-oro',[
+    ['Alianza FC',       '9 â 1', 'Dep. Greens',     'A'],
+    ['Joseo FC',         '15 â 3','Space FC',          'A'],
+    ['Tolari FC',        '1 â 1', 'Societa Sportiva', 'B'],
+    ['Inter SD',         '2 â 0', 'Simolec FC',       'B'],
+  ],'oro'),
+].join('');
+
+document.getElementById('fg-plata').innerHTML=[
+  fCard('1Âª Jornada','','fecha-header-plata',[
+    ['ACM',             '3 â 10','BM Cargo FC',      'A'],
+    ['F4',              '4 â 5', 'LaLiguita',         'A'],
+    ['Societa Sportiva','6 â 5', 'ATR Academy',       'A'],
+    ['Futtalks CFS',    '3 â 2', 'G4 by Tolari',      'B'],
+    ['Guerrero FC',     '2 â 3', 'Inter SD',          'B'],
+    ['Triinet Solar',   '1 â 7', 'Joseo FC',          'B'],
+  ],'plata'),
+  fCard('2Âª Jornada','','fecha-header-plata',[
+    ['ACM',             '1 â 2', 'ATR Academy',      'A'],
+    ['BM Cargo FC',     '7 â 5', 'F4',               'A'],
+    ['LaLiguita',       '6 â 4', 'Societa Sportiva', 'A'],
+    ['Futtalks CFS',    '4 â 5', 'Guerrero FC',      'B'],
+    ['Inter SD',        '10 â 4','Triinet Solar',     'B'],
+    ['Joseo FC',        '1 â 0', 'G4 by Tolari',     'B'],
+  ],'plata'),
+  fCard('3Âª Jornada','','fecha-header-plata',[
+    ['BM Cargo FC',     '8 â 1', 'Societa Sportiva', 'A'],
+    ['ACM',             '0 â 3', 'F4',               'A'],
+    ['ATR Academy',     '3 â 1', 'LaLiguita',        'A'],
+    ['G4 by Tolari',    '13 â 1','Triinet Solar',     'B'],
+    ['Guerrero FC',     '1 â 3', 'Joseo FC',         'B'],
+    ['Inter SD',        '5 â 2', 'Futtalks CFS',     'B'],
+  ],'plata'),
+  fCard('5Âª Jornada','Ãltima','fecha-header-plata',[
+    ['BM Cargo FC',     '1 â 4', 'ATR Academy',      'A'],
+    ['ACM',             '3 â 1', 'LaLiguita',        'A'],
+    ['F4',              '3 â 2', 'Societa Sportiva', 'A'],
+    ['Futtalks CFS',    '3 â 0', 'Triinet Solar',    'B'],
+    ['G4 by Tolari',    '7 â 5', 'Guerrero FC',      'B'],
+    ['Joseo FC',        '1 â 0', 'Inter SD',         'B'],
+  ],'plata'),
+].join('');
+
+document.getElementById('fg-rosa').innerHTML=[
+  fCard('1Âª Jornada','','fecha-header-rosa',[
+    ['Bonche FS',    '3 â 2','Garrincha FC',      ''],
+    ['Liranzo FC',   '4 â 1','Capital Women FC',  ''],
+  ],'rosa'),
+  fCard('2Âª Jornada','','fecha-header-rosa',[
+    ['Liranzo FC',   '1 â 5','Garrincha FC',      ''],
+    ['Bonche FS',    '9 â 1','Capital Women FC',  ''],
+  ],'rosa'),
+  fCard('3Âª Jornada','Ãltima','fecha-header-rosa',[
+    ['Bonche FS',    '1 â 5','Liranzo FC',        ''],
+    ['Garrincha FC', '2 â 1','Capital Women FC',  ''],
+  ],'rosa'),
+].join('');
+
+/* âââ HOVER COLORS âââ */
+const hc={oro:'rgba(232,184,75,0.4)',plata:'rgba(196,137,78,0.4)',rosa:'rgba(212,38,204,0.4)'};
+['oro','plata','rosa'].forEach(d=>{
+  document.querySelectorAll(`#panel-${d} .team-card`).forEach(c=>{
+    c.addEventListener('mouseenter',()=>c.style.borderColor=hc[d]);
+    c.addEventListener('mouseleave',()=>c.style.borderColor='');
+  });
+});
+
+/* âââ TAB SWITCHING âââ */
+function showDiv(div,btn){
+  document.querySelectorAll('.division-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active-oro','active-plata','active-rosa'));
+  document.getElementById('panel-'+div).classList.add('active');
+  if(btn) btn.classList.add('active-'+div);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function chipClick(div){
+  const btns=document.querySelectorAll('.tab-btn');
+  const idx={oro:0,plata:1,rosa:2}[div];
+  showDiv(div,btns[idx]);
+}
+</script>
+</body>
+</html>
